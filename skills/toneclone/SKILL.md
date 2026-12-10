@@ -19,11 +19,19 @@ toneclone
 
 **Homebrew (recommended):**
 ```bash
-brew tap toneclone/toneclone
-brew install toneclone
+brew install toneclone/toneclone/toneclone
 ```
 
-**Other methods:** See https://github.com/toneclone/cli for manual install options.
+Use the fully qualified name. Homebrew 6+ refuses to load formulae from untrusted third-party taps, so `brew tap toneclone/toneclone && brew install toneclone` fails with "Refusing to load formula ... from untrusted tap". Installing by full name trusts just this formula.
+
+**Without Homebrew:**
+```bash
+curl -sSL https://cli.toneclone.ai | bash
+```
+
+**Other methods:** See https://toneclone.ai/cli.md for all install options.
+
+**Prefer the Claude connector?** If the user would rather not install a CLI, ToneClone is also in the [Claude Connectors Directory](https://claude.ai/directory/toneclone). Connecting it once covers claude.ai, Claude Desktop, Claude mobile, and Claude Code, with no local install.
 
 ### Authentication
 

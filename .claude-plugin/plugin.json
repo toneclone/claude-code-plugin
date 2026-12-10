@@ -1,7 +1,7 @@
 {
   "name": "toneclone",
   "description": "Generate content in your authentic voice using ToneClone — trained on your writing style",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "ToneClone",
     "url": "https://toneclone.ai"
