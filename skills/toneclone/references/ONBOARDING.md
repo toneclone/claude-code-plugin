@@ -4,7 +4,7 @@ Guided setup for new users. Focus on getting ONE persona working first, then exp
 
 ## Onboarding Principles
 
-1. **Install automatically** — offer to run the install command, don't make users do it manually
+1. **No install by default.** This plugin bundles the hosted ToneClone MCP server. Connect it rather than installing anything. Offer the CLI only if the user prefers a terminal tool.
 2. **One persona first** — don't overwhelm with options; get one use case working, then offer to add more
 3. **Low barrier to start** — minimum 2-3 samples to begin, target 10-15, max 30-50
 4. **Explain concepts** — introduce knowledge cards before using the term
@@ -12,8 +12,8 @@ Guided setup for new users. Focus on getting ONE persona working first, then exp
 
 ## Onboarding Flow
 
-1. Installation (offer to do it automatically)
-2. Authentication
+1. Connect (MCP sign-in, or the CLI if the user prefers it)
+2. CLI authentication (CLI users only)
 3. Discovery (pick ONE use case to start)
 4. Create ONE persona
 5. Training data collection (with consent)
@@ -23,18 +23,30 @@ Guided setup for new users. Focus on getting ONE persona working first, then exp
 9. Offer to add more personas/cards
 10. StyleGuard & Typos (optional)
 
+The steps below show CLI commands. With MCP, use the matching `toneclone_*` tool, for example `toneclone_create_persona`, `toneclone_add_training_samples`, `toneclone_create_knowledge_card`, `toneclone_write`.
+
 ---
 
-## Step 1: Installation
+## Step 1: Connect
 
-Check if ToneClone CLI is installed:
-```bash
-which toneclone
-```
+### Default: MCP (no install)
 
-If not installed, **offer to install via Homebrew**:
+Check whether the `toneclone_*` tools work by calling `toneclone_prime`.
 
-"ToneClone CLI isn't installed yet. Want me to install it for you?"
+- **It works:** the user is connected. Follow the operating manual it returns and go to Step 3.
+- **Auth error, or the tools aren't available:** ask the user to sign in. Say something like:
+
+  "ToneClone is built into this plugin, so there's nothing to install. Run `/mcp`, pick **toneclone**, and choose **Authenticate**. It opens your browser to sign in (or sign up free). Let me know when you're done."
+
+  After they confirm, call `toneclone_prime` again.
+
+If the user already connected ToneClone from the [Claude Connectors Directory](https://claude.ai/directory/toneclone), that connector's tools work too. Use whichever is connected.
+
+### If the user prefers the CLI
+
+Some users prefer a terminal tool, or need ToneClone in scripts or CI. If they ask for the CLI, or `which toneclone` shows it's already installed, use it.
+
+Install (offer to run it for them):
 
 ```bash
 brew install toneclone/toneclone/toneclone
@@ -50,29 +62,25 @@ curl -sSL https://cli.toneclone.ai | bash
 
 All install options: https://toneclone.ai/cli.md
 
-If the user would rather not install anything locally, they can add ToneClone from the [Claude Connectors Directory](https://claude.ai/directory/toneclone) instead. It works in Claude Code too.
-
 ---
 
-## Step 2: Authentication
+## Step 2: CLI Authentication (CLI users only)
+
+Skip this step with MCP; signing in through `/mcp` covers it.
 
 Check if already authenticated:
 ```bash
 toneclone auth status
 ```
 
-If not authenticated, **you'll need an API key**.
-
-**Say something like**: "To use ToneClone, you'll need an API key. You can get one free at https://app.toneclone.ai — go to Settings → API Keys after signing up. Want me to open that for you, or do you already have a key?"
-
-Once they have a key:
-```bash
-toneclone auth login --key <their-api-key>
-```
-
-Or if they prefer a browser flow:
+If not, sign in through the browser:
 ```bash
 toneclone auth login
+```
+
+Or with an API key from https://app.toneclone.ai (Settings → API Keys):
+```bash
+toneclone auth login --key <their-api-key>
 ```
 
 ---

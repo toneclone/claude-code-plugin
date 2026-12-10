@@ -9,15 +9,34 @@ Generate content in the user's authentic voice — beyond generic AI, beyond hum
 
 **Key differentiator**: Most AI sounds like AI. Humanizers make it sound generic-human. ToneClone makes it sound like *this specific person*.
 
-## CLI
+## Choose how to call ToneClone
 
-```bash
-toneclone
-```
+ToneClone has two equivalent interfaces. **Use MCP by default.** Use the CLI if the user prefers it or MCP isn't available.
 
-### Installation
+1. **MCP (default, no install).** This plugin bundles the hosted ToneClone MCP server (`https://mcp.toneclone.ai/mcp`). Its tools are named `toneclone_*` (for example `toneclone_write`). If the user also connected ToneClone from the [Claude Connectors Directory](https://claude.ai/directory/toneclone), either server's tools work.
+   - If the `toneclone_*` tools are available, call `toneclone_prime` first; it returns ToneClone's operating manual.
+   - If the tools are listed but return an auth error, or aren't available yet, ask the user to run `/mcp`, select the ToneClone server, and choose **Authenticate**. Sign-in is OAuth in the browser; no API key needed. New users can sign up free on the same screen.
+2. **CLI (for users who prefer a terminal, or for scripts/CI).** Use it when `which toneclone` succeeds, the user asks for the CLI, or MCP isn't usable. Install and auth steps are below.
 
-**Homebrew (recommended):**
+Don't install the CLI just to get started; MCP covers writing, personas, Knowledge Cards, writing samples, StyleGuard and recipes.
+
+### MCP quick reference
+
+| Task | Tool |
+|------|------|
+| Operating manual (call first) | `toneclone_prime` |
+| Write content | `toneclone_write` |
+| Rewrite existing text | `toneclone_rewrite` |
+| List personas | `toneclone_list_personas` |
+| List Knowledge Cards | `toneclone_list_knowledge_cards` |
+| Check quota | `toneclone_check_quota` |
+| Create persona / add samples | `toneclone_create_persona`, `toneclone_add_training_samples` |
+
+Full tool list: https://toneclone.ai/agents.md
+
+### CLI installation (optional)
+
+**Homebrew:**
 ```bash
 brew install toneclone/toneclone/toneclone
 ```
@@ -31,18 +50,15 @@ curl -sSL https://cli.toneclone.ai | bash
 
 **Other methods:** See https://toneclone.ai/cli.md for all install options.
 
-**Prefer the Claude connector?** If the user would rather not install a CLI, ToneClone is also in the [Claude Connectors Directory](https://claude.ai/directory/toneclone). Connecting it once covers claude.ai, Claude Desktop, Claude mobile, and Claude Code, with no local install.
+### CLI authentication
 
-### Authentication
-
-After installing, authenticate with your API key:
 ```bash
 toneclone auth login
 ```
 
 Get an API key at https://app.toneclone.ai (Settings → API Keys)
 
-## Quick Commands
+### CLI quick commands
 
 | Task | Command |
 |------|---------|
@@ -50,6 +66,8 @@ Get an API key at https://app.toneclone.ai (Settings → API Keys)
 | List personas | `toneclone personas list` |
 | List knowledge | `toneclone knowledge list` |
 | Auth status | `toneclone auth status` |
+
+The reference guides below show CLI commands. With MCP, use the matching `toneclone_*` tool (same parameters: persona, knowledge cards, prompt).
 
 ## Task Routing
 
@@ -82,7 +100,7 @@ When drafting messages, pass relevant context in the prompt:
 
 ## Training Status
 
-Poll with `toneclone personas get <id> --format=json`:
+Poll with `toneclone_get_persona` (MCP) or `toneclone personas get <id> --format=json` (CLI):
 - `UNTRAINED` → needs training data (minimum 2-3 samples)
 - `PENDING` → processing (1-5 min)
 - `READY` → good to go
