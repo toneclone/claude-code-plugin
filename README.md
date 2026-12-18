@@ -32,9 +32,9 @@ Prefer a CLI? The skill also works with the [ToneClone CLI](https://toneclone.ai
 
 ```
 brew install toneclone/toneclone/toneclone
-# or
-curl -sSL https://cli.toneclone.ai | bash
 ```
+
+For other platforms and install options, see [toneclone.ai/cli](https://toneclone.ai/cli/).
 
 ## Usage
 
