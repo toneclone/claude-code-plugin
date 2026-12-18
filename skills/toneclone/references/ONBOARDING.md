@@ -54,13 +54,7 @@ brew install toneclone/toneclone/toneclone
 
 Always use the fully qualified name. With Homebrew 6+, `brew tap toneclone/toneclone && brew install toneclone` fails with "Refusing to load formula ... from untrusted tap".
 
-Without Homebrew (macOS or Linux):
-
-```bash
-curl -sSL https://cli.toneclone.ai | bash
-```
-
-All install options: https://toneclone.ai/cli.md
+Without Homebrew, point the user to the install options for their platform: https://toneclone.ai/cli/
 
 ---
 

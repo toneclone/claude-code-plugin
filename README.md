@@ -32,9 +32,9 @@ Prefer a CLI? The skill also works with the [ToneClone CLI](https://toneclone.ai
 
 ```
 brew install toneclone/toneclone/toneclone
-# or
-curl -sSL https://cli.toneclone.ai | bash
 ```
+
+For other platforms and install options, see [toneclone.ai/cli](https://toneclone.ai/cli/).
 
 ## Usage
 
@@ -58,6 +58,14 @@ If you haven't set up ToneClone yet, Claude will walk you through:
 2. Creating your first persona
 3. Adding training samples from your writing
 4. Setting up knowledge cards with your context
+
+## Data and privacy
+
+The plugin itself runs no local code. It adds one skill, one `/write` command, and a connection to ToneClone's hosted MCP server at `https://mcp.toneclone.ai/mcp`, which you sign in to with OAuth through `/mcp`.
+
+When Claude calls a ToneClone tool, it sends that server only the inputs for that call (for example your brief, the message you're replying to, or the text to rewrite, plus the persona to use), and the server returns drafts in your voice. ToneClone doesn't receive your conversation history. Generating a draft doesn't save it: ToneClone saves personas, writing samples, Knowledge Cards, recipes or drafts to your ToneClone account only when you ask Claude to, and keeps them until you delete them or your account. To write, ToneClone sends the request to AI model providers that work on its behalf and don't train on it, and it keeps request logs for 90 days for debugging and support. It doesn't send, post or publish anything on your behalf. See the [privacy policy](https://toneclone.ai/privacy/) for details on retention and deletion.
+
+The plugin sends nothing anywhere else. The optional CLI mentioned above is a separate install that you run yourself.
 
 ## Links
 
